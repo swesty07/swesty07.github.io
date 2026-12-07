@@ -511,6 +511,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:820px){.about{grid-template-columns:1fr}.about-stats{grid-template-columns:repeat(3,1fr);gap:8px}.about-stats>div{padding:14px 10px}}
 .about-body p{margin:0}
 .about-body p+p{margin-top:18px}
+h2.about-h{display:inline-block;vertical-align:baseline}
+.about-name{display:inline-block;margin-left:clamp(10px,1.4vw,18px);font-size:clamp(13px,1.3vw,16px);font-weight:700;letter-spacing:.14em;color:var(--mute);vertical-align:baseline}
 </style>
 
 
@@ -566,9 +568,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
   <section id="about">
     <div class="wrap pad">
-      <div class="num en">01</div><h2 class="en" data-i18n>ABOUT</h2><p class="ko" data-i18n>소개</p>
+      <div class="num en">01</div><h2 class="en about-h" data-i18n>ABOUT ME</h2><span class="about-name en">KIM SEO YEON</span><p class="ko" data-i18n>소개</p>
       <div class="about">
-        <p class="about-lead" data-i18n>장면과 장면 사이의 호흡을 편집하는 비디오 에디터</p>
         <div class="about-body"><p data-i18n>경기과학기술대학교 영상콘텐츠과에서 영상을 공부하며,<br>유튜브 롱폼·쇼츠 외주 편집과 단편 영화, AI 애니메이션 작업을 해왔습니다.</p><p data-i18n>프리미어&nbsp;프로와 After&nbsp;Effects를 중심으로 컷 편집부터 자막·모션그래픽까지,<br>장면 하나하나에 이야기의 온도를 담아 오래 기억에 남는 영상을 만듭니다.</p></div>
         <div class="about-stats en">
           <div><b>271<small data-i18n>만</small></b><span data-i18n>쇼츠 최고 조회수</span></div>
@@ -757,7 +758,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
     '쏟아지는 오류 팝업을 닫으며 렌더링을 끝까지! 빨간 화면이 뜨면 미디어 연결을 누르세요.': ['Close the flood of error popups and finish the render! When the screen turns red, hit Link Media.', '次々出るエラーを閉じてレンダリングを完了しよう！画面が赤くなったら「メディアをリンク」。', '关掉不断弹出的错误窗口，完成渲染！画面变红时点击“链接媒体”。'],
     '난이도를 골라 시작하세요': ['Pick a difficulty to start', '難易度を選んでスタート', '选择难度开始'], '난이도를 골라 다시 도전': ['Pick a difficulty to try again', '難易度を選んで再挑戦', '选择难度再来一次'],
     '여유롭게': ['Relaxed', 'のんびり', '轻松'], '보통': ['Normal', 'ふつう', '普通'], '정신없게': ['Chaotic', 'ドタバタ', '手忙脚乱'],
-    'ABOUT': ["ABOUT", "ABOUT", "ABOUT"],
+    'ABOUT': ["ABOUT", "ABOUT", "ABOUT"], 'ABOUT ME': ["ABOUT ME", "ABOUT ME", "ABOUT ME"],
     '소개': ["About", "紹介", "介绍"],
     '경기과학기술대학교 영상콘텐츠과에서 영상을 공부하며,<br>유튜브 롱폼·쇼츠 외주 편집과 단편 영화, AI 애니메이션 작업을 해왔습니다.': ["Studying video content at Gyeonggi Institute of Science & Technology,<br>I have edited freelance YouTube long-form and Shorts, short films and AI animations.", "京畿科学技術大学 映像コンテンツ学科で映像を学びながら、<br>YouTubeのロングフォーム・ショートの外注編集、短編映画、AIアニメーションを手がけてきました。", "我在京畿科学技术大学影像内容系学习影像，<br>参与过YouTube长视频与短视频外包剪辑、短片及AI动画制作。"],
     '프리미어&nbsp;프로와 After&nbsp;Effects를 중심으로 컷 편집부터 자막·모션그래픽까지,<br>장면 하나하나에 이야기의 온도를 담아 오래 기억에 남는 영상을 만듭니다.': ["Centered on Premiere Pro and After Effects — from cuts to subtitles and motion graphics —<br>I put the warmth of the story into every scene to make videos that stay in your memory.", "Premiere ProとAfter Effectsを中心に、カット編集から字幕・モーショングラフィックスまで、<br>ひとつひとつのシーンに物語の温度を込め、長く記憶に残る映像を作ります。", "以Premiere Pro和After Effects为主，从剪辑到字幕与动态图形，<br>在每一个镜头中注入故事的温度，制作令人久久难忘的影片。"],
