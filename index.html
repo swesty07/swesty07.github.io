@@ -469,6 +469,28 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .vcard.has-cat{position:relative}
 .vcard .vcat{position:absolute;left:0;bottom:calc(100% + 20px);margin:0!important;font-weight:700;white-space:nowrap;pointer-events:none}   /* VIDEOS 글자와 같은 줄 */
 @media (max-width:760px){.vcard .vcat{position:static;order:-1;margin:0 0 -2px!important}}
+/* 모바일: 포스터 3장을 한 줄로 */
+@media (max-width:600px){
+  #posterGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+  #posterGrid .dcard{width:100%}
+  #posterGrid .dshot{height:auto;aspect-ratio:1/1.414!important;width:100%}
+  #posterGrid .dshot img{width:100%!important;height:100%!important;object-fit:cover}
+  #posterGrid .dcap{height:auto;min-height:34px;padding:4px 6px;gap:1px}
+  #posterGrid .dct{font-size:9px;line-height:1.25}
+  #posterGrid .dtool{font-size:7.5px}
+}
+/* 두 번째 포인트 컬러 (따뜻한 앰버) — 섹션 번호 · 이름 옆 선 · 위쪽 진행 바에만 살짝 */
+:root{--accent2:#FFB357}
+:root.pf-light{--accent2:#E8892B}
+.num{color:var(--accent2)!important}
+.num::after{background:var(--accent2)!important;opacity:.6}
+.who-sep{background:linear-gradient(90deg,var(--accent),var(--accent2))!important}
+.tcbar i{background:linear-gradient(90deg,var(--accent),var(--accent2))!important;box-shadow:0 0 10px rgba(255,179,87,.35)!important}
+/* 섹션 번호 더 눈에 띄게 */
+.num{font:800 clamp(20px,2.2vw,28px)/1 'Archivo','IBM Plex Sans KR',sans-serif!important;letter-spacing:.06em!important;gap:16px!important;margin-bottom:10px}
+.num::after{width:clamp(56px,7vw,96px)!important;height:2px!important;opacity:.75!important}
+.vtools{margin:14px 0 0!important;font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.vtools b{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
 </style>
 
 
@@ -614,8 +636,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
         </div>
         <div class="edu">
           <h3 class="en" data-i18n>EXPERIENCE</h3>
-          <div class="row"><span class="y en">2021.10 - 2023.01</span><div><b><span data-i18n>방송부</span> <span class="lv" data-i18n>편집 · PD</span></b></div></div>
-          <div class="row"><span class="y en">2024.08 - 2025.10</span><div><b><span data-i18n>SBS 아카데미 컴퓨터 학원</span> <span class="lv" data-i18n>수료</span></b><small data-i18n>프리미어 프로 · 포토샵 · 에프터 이펙트 · 일러스트레이터 · 드로잉</small></div></div>
+          <div class="row"><span class="y en">2021.10 - 2023.01</span><div><b><span data-i18n>방송부</span> <span class="lv" data-i18n>편집 · 연출 · PD</span></b></div></div>
+          <div class="row"><span class="y en">2024.08 - 2025.10</span><div><b><span data-i18n>SBS 아카데미 컴퓨터 학원</span> <span class="lv" data-i18n>수료</span></b><small data-i18n>프리미어 프로 · 포토샵 · 에프터 이펙트 · 일러스트레이터 · 디지털 드로잉</small></div></div>
           <div class="row"><span class="y en">2026.01 - 2026.03</span><div><b><span data-i18n>프리랜서 영상 외주 작업</span> <span class="lv" data-i18n>롱폼 / 숏폼</span></b></div></div>
         </div>
       </div>
@@ -643,7 +665,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
         </div>
       </div>
     </div>
-    <footer class="wrap en"><span>© 2026 KIM SEO YEON<span class="faddr">경기도 평택시 세교 6로 46</span></span><a href="#top" data-i18n>BACK TO TOP ↑</a></footer>
+    <footer class="wrap en"><span>© 2026 KIM SEO YEON</span><a href="#top" data-i18n>BACK TO TOP ↑</a></footer>
   </section>
 </main>
 
@@ -740,8 +762,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
     '경기과학기술대학교': ['Gyeonggi University of Science and Technology', '京畿科学技術大学校', '京畿科学技术大学'],
     '영상콘텐츠과': ['Dept. of Video Content', '映像コンテンツ学科', '影像内容系'], '1학년 과대표': ['Class Representative, 1st Year', '1年生 学科代表', '一年级 班级代表'],
     '졸업': ['Graduated', '卒業', '毕业'], '수료': ['Completed', '修了', '结业'],
-    '방송부': ['Broadcasting Club', '放送部', '广播社'], '롱폼 / 숏폼': ['Long-form / Short-form', 'ロングフォーム / ショートフォーム', '长视频 / 短视频'], '프리랜서 영상 외주 작업': ['Freelance Video Editing', 'フリーランス映像編集（外注）', '自由职业视频剪辑外包'], '편집 · PD': ['Editing · PD', '編集 · PD', '剪辑 · PD'],
-    '프리미어 프로 · 포토샵 · 에프터 이펙트 · 일러스트레이터 · 드로잉': ['Premiere Pro · Photoshop · After Effects · Illustrator · Drawing', 'Premiere Pro · Photoshop · After Effects · Illustrator · ドローイング', 'Premiere Pro · Photoshop · After Effects · Illustrator · 绘画'],
+    '방송부': ['Broadcasting Club', '放送部', '广播社'], '롱폼 / 숏폼': ['Long-form / Short-form', 'ロングフォーム / ショートフォーム', '长视频 / 短视频'], '프리랜서 영상 외주 작업': ['Freelance Video Editing', 'フリーランス映像編集（外注）', '自由职业视频剪辑外包'], '편집 · 연출 · PD': ['Editing · Directing · PD', '編集 · 演出 · PD', '剪辑 · 导演 · PD'],
+    '프리미어 프로 · 포토샵 · 에프터 이펙트 · 일러스트레이터 · 디지털 드로잉': ['Premiere Pro · Photoshop · After Effects · Illustrator · Digital Drawing', 'Premiere Pro · Photoshop · After Effects · Illustrator · デジタルドローイング', 'Premiere Pro · Photoshop · After Effects · Illustrator · 数字绘画'],
     // 영상 제목
     "59초 영화제 [첫사랑,]": ["59-Second Film Festival [First Love,]", "59秒映画祭 [初恋、]", "59秒电影节 [初恋，]"],
     "[폴라로이드]": ["[Polaroid]", "[ポラロイド]", "[宝丽来]"],
@@ -776,13 +798,13 @@ body{word-break:keep-all;overflow-wrap:break-word}
     '교내 인터넷 중독 예방 공모전': ['School Internet Addiction Prevention Contest', '校内 インターネット依存予防コンテスト', '校内 网络成瘾预防大赛'],
     '표창장': ['Certificate of Commendation', '表彰状', '表彰证书'], '봉사부문': ['Volunteer Service', '奉仕部門', '志愿服务类'],
     '교내 과학의 날 공모전': ['School Science Day Contest', '校内 科学の日コンテスト', '校内 科学日大赛'],
-    '1년 개근상': ['Perfect Attendance Award (1 Year)', '1年皆勤賞', '1年全勤奖'], '3년 개근상': ['Perfect Attendance Award (3 Years)', '3年皆勤賞', '3年全勤奖'],
+    '1년 개근상': ['Perfect Attendance Award (1 Year)', '1年皆勤賞', '1年全勤奖'], '3년 개근상': ['Perfect Attendance Award (3 Years)', '3年皆勤賞', '3年全勤奖'], '우수상': ['Excellence Award', '優秀賞', '优秀奖'], 'GTEC Design & Engineering Fair': ['GTEC Design & Engineering Fair', 'GTEC Design & Engineering Fair', 'GTEC Design & Engineering Fair'],
     '장려상 (3위)': ['Honorable Mention (3rd)', '奨励賞 (3位)', '鼓励奖 (第3名)'], '우수상 (2위)': ['Excellence Award (2nd)', '優秀賞 (2位)', '优秀奖 (第2名)'],
     "Let's make<br>something.": ["Let's make<br>something.", '一緒に<br>つくりましょう。', '一起<br>创作吧。'],
     'E-MAIL': ['E-MAIL', 'メール', '邮箱'], 'BIRTH': ['BIRTH', '生年月日', '出生日期'], 'ADDRESS': ['ADDRESS', '住所', '地址'], 'Click to copy': ['Click to copy', 'クリックでコピー', '点击复制'], 'Copied!': ['Copied!', 'コピーしました', '已复制'],
     'BACK TO TOP ↑': ['BACK TO TOP ↑', 'トップへ ↑', '返回顶部 ↑'],
     'Scroll to zoom · Click outside to close': ['Scroll to zoom · Click outside to close', 'スクロールで拡大 · 外側をクリックで閉じる', '滚轮缩放 · 点击外部关闭'],
-    '날짜': ['Date', '日付', '日期'], '영상 컷편집 및 자막 이펙트 작업': ['Cut editing and subtitle effects', '映像のカット編集とテロップエフェクト制作', '视频剪辑及字幕特效制作'], '조회수': ['Views', '再生回数', '播放量'], '길이': ['Length', '長さ', '时长'], '역할': ['Role', '担当', '职责'],
+    '날짜': ['Date', '日付', '日期'], "'커피'를 주제로 한 첫사랑의 감정을 담아낸 59초 단편 영화": ['A 59-second short film capturing the feeling of first love, themed around "coffee"', '「コーヒー」をテーマに初恋の気持ちを描いた59秒の短編映画', '以“咖啡”为主题，描绘初恋心情的59秒短片'], '카메라 시점에서 바라보는 주인공의 이야기를 담은 단편 영화': ["A short film telling the protagonist’s story from the camera’s point of view", "カメラの視点から見つめる主人公の物語を描いた短編映画", "以相机视角讲述主人公故事的短片"], '전 제약회사 직원의 생체 실험 과정을 담은 단편 영화': ["A short film following a former pharmaceutical employee’s human experiment", "元製薬会社社員の生体実験の過程を描いた短編映画", "记录前制药公司员工人体实验过程的短片"], '자신도 부모님처럼 스스로 먹이를 구하고 싶다는 감정에서 시작된 아기 수달의 스토리를 담은 AI 단편 애니메이션': ["An AI short animation about a baby otter who wants to find food on its own, just like its parents", "親のように自分でエサを見つけたいという気持ちから始まる、赤ちゃんカワウソの物語を描いたAI短編アニメーション", "讲述一只想像父母一样自己觅食的小水獭故事的AI动画短片"], '괴롭힘을 당하던 소녀가 연구실에서 무언가를 접하게 되고, 정의를 위해 세상에 선 이야기를 담은 AI 영상': ["An AI film about a bullied girl who encounters something in a lab and rises to stand up for justice", "いじめられていた少女が研究室で“何か”に出会い、正義のために世界に立ち上がる物語を描いたAI映像", "讲述被欺凌的少女在实验室接触到某样东西后，为正义挺身而出的AI影片"], '배달의 민족 커머스를 주제로 한 AI 광고 영상': ["An AI commercial themed around Baemin Commerce", "「配達の民族」コマースをテーマにしたAI広告映像", "以“外卖的民族”电商为主题的AI广告影片"], 'After Effects를 활용한 로고 모션그래픽 애니메이션': ["A logo motion graphics animation made with After Effects", "After Effectsを活用したロゴモーショングラフィックスアニメーション", "运用After Effects制作的标志动态图形动画"], '영상 컷편집 및 자막 이펙트 작업': ['Cut editing and subtitle effects', '映像のカット編集とテロップエフェクト制作', '视频剪辑及字幕特效制作'], '조회수': ['Views', '再生回数', '播放量'], '길이': ['Length', '長さ', '时长'], '역할': ['Role', '担当', '职责'],
     '[역할]': ['[Role]', '[担当]', '[职责]'], '[작업 설명을 적어주세요]': ['[Add a description]', '[作品の説明]', '[作品说明]'],
     'Watch on YouTube ↗': ['Watch on YouTube ↗', 'YouTubeで見る ↗', '在YouTube观看 ↗'], 'NO THUMBNAIL': ['NO THUMBNAIL', 'サムネイルなし', '无缩略图']
   };
@@ -855,13 +877,13 @@ body{word-break:keep-all;overflow-wrap:break-word}
   const CHANNEL = '살림연구소 오클';
   // ▼ 과제 영상
   const assignments = [
-    {id:'ISZvk7G1dHI', thumb:'thumbs/ISZvk7G1dHI.jpg', date:'2026.04.06', dur:'1:05', title:'59초 영화제 [첫사랑,]', url:'https://youtu.be/ISZvk7G1dHI'},
-    {id:'huldA5f92L0', thumb:'thumbs/huldA5f92L0.jpg', date:'2026.10.07', dur:'4:34', title:'[폴라로이드]', url:'https://youtu.be/huldA5f92L0'},
-    {id:'lXMqBTCty4I', thumb:'thumbs/lXMqBTCty4I.jpg', date:'2026.10.29', dur:'7:40', title:'[SFB 7731]', url:'https://youtu.be/lXMqBTCty4I'}
+    {id:'ISZvk7G1dHI', thumb:'thumbs/ISZvk7G1dHI.jpg', desc:"'커피'를 주제로 한 첫사랑의 감정을 담아낸 59초 단편 영화", date:'2026.04.06', dur:'1:05', title:'59초 영화제 [첫사랑,]', url:'https://youtu.be/ISZvk7G1dHI'},
+    {id:'huldA5f92L0', thumb:'thumbs/huldA5f92L0.jpg', desc:'카메라 시점에서 바라보는 주인공의 이야기를 담은 단편 영화', date:'2026.10.07', dur:'4:34', title:'[폴라로이드]', url:'https://youtu.be/huldA5f92L0'},
+    {id:'lXMqBTCty4I', thumb:'thumbs/lXMqBTCty4I.jpg', desc:'전 제약회사 직원의 생체 실험 과정을 담은 단편 영화', date:'2026.10.29', dur:'7:40', title:'[SFB 7731]', url:'https://youtu.be/lXMqBTCty4I'}
   ];
   // ▼ 모션그래픽
   const motion = [
-    {id:'RAgBqyAzRtI', thumb:'thumbs/RAgBqyAzRtI.jpg', date:'', dur:'0:06', title:'로고 모션그래픽', url:'https://youtu.be/RAgBqyAzRtI'}
+    {id:'RAgBqyAzRtI', thumb:'thumbs/RAgBqyAzRtI.jpg', desc:'After Effects를 활용한 로고 모션그래픽 애니메이션', date:'', dur:'0:06', title:'로고 모션그래픽', url:'https://youtu.be/RAgBqyAzRtI'}
   ];
   // ▼ 개인 작업물 (적힌 순서대로 표시)
   //   (지금은 비워둠 — 새로 만든 영상으로 다시 채울 예정. 예: {id:'유튜브ID', date:'', dur:'0:42', title:'Clip 1', url:'https://youtu.be/유튜브ID'})
@@ -874,12 +896,11 @@ body{word-break:keep-all;overflow-wrap:break-word}
   ];
   // ▼ 과제 · 애니메이션 (tall:true = 세로 쇼츠 영상)
   const assignAnim = [
-    {id:'Jcpmjsdzs7k', thumb:'thumbs/Jcpmjsdzs7k.jpg', date:'2026.12.03', dur:'5:05', title:'The Magic Potion [마법의 물약]', url:'https://youtu.be/Jcpmjsdzs7k'},
-    {id:'UnLD4AnIsaQ', thumb:'thumbs/UnLD4AnIsaQ.jpg', date:'2026.06.09', dur:'0:28', title:'3D모델링 AI애니메이션', url:'https://youtube.com/shorts/UnLD4AnIsaQ', tall:true},
-    {id:'1mhm-izy5YM', thumb:'thumbs/1mhm-izy5YM.jpg', date:'2026.06.06', dur:'1:14', title:'AI영상 [신세계의 신]', url:'https://youtube.com/shorts/1mhm-izy5YM', tall:true}
+    {id:'Jcpmjsdzs7k', thumb:'thumbs/Jcpmjsdzs7k.jpg', desc:'자신도 부모님처럼 스스로 먹이를 구하고 싶다는 감정에서 시작된 아기 수달의 스토리를 담은 AI 단편 애니메이션', tools:'Kling, Claude, ChatGPT, Gemini, Dreamina', date:'2026.12.03', dur:'5:05', title:'The Magic Potion [마법의 물약]', url:'https://youtu.be/Jcpmjsdzs7k'},
+    {id:'1mhm-izy5YM', thumb:'thumbs/1mhm-izy5YM.jpg', tools:'Kling', desc:'괴롭힘을 당하던 소녀가 연구실에서 무언가를 접하게 되고, 정의를 위해 세상에 선 이야기를 담은 AI 영상', date:'2026.06.06', dur:'1:14', title:'AI영상 [신세계의 신]', url:'https://youtube.com/shorts/1mhm-izy5YM', tall:true}
   ];
   const assignShorts = [
-    {id:'ByVHt0wiFlg', thumb:'thumbs/ByVHt0wiFlg.jpg', date:'2026.11.09', dur:'0:42', title:'배달의 민족 공모전 [커머스 선별]', url:'https://youtube.com/shorts/ByVHt0wiFlg'}
+    {id:'ByVHt0wiFlg', thumb:'thumbs/ByVHt0wiFlg.jpg', tools:'Kling', desc:'배달의 민족 커머스를 주제로 한 AI 광고 영상', date:'2026.11.09', dur:'0:42', title:'배달의 민족 공모전 [커머스 선별]', url:'https://youtube.com/shorts/ByVHt0wiFlg'}
   ];
   // ▼ 디자인 작업물. img = design 폴더의 이미지, kind = 분류
   // ▼ 일러스트 작업물. title = 사진 아래 반투명 칸에 들어가는 제목, tool = 그 아래 작은 글씨(사용 프로그램). sec = 들어갈 칸, focus = 작은 미리보기에서 보여줄 부분 (가로% 세로%)
@@ -902,7 +923,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
     {y:'2021.11', name:'교내 인터넷 중독 예방 공모전', by:'장려상 (3위)'},
     {y:'2022.05', name:'교내 과학의 날 공모전', by:'우수상 (2위)'},
     {y:'2025.01', name:'1년 개근상', by:''},
-    {y:'2026.01', name:'3년 개근상', by:''}
+    {y:'2026.01', name:'3년 개근상', by:''},
+    {y:'2026.12', name:'GTEC Design & Engineering Fair', by:'우수상'}
   ];
   const awardRows = list => list.map(r => `<div class="row"><span class="y en">${r.y}</span><div><b><span data-i18n>${r.name}</span>${r.by ? ` <span class="lv" data-i18n>${r.by}</span>` : ''}</b></div></div>`).join('');
   // ▼ img:'certs/파일.jpg' 를 넣으면 자격증 이름을 눌러 사진을 볼 수 있어요
@@ -964,7 +986,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
   const fill = (id, sec) => $(id).innerHTML = designs.map((d,i) => d.sec === sec ? dcard(d,i) : '').join('');
   fill('posterGrid','poster'); fill('bannerGrid','banner'); fill('drawingGrid','drawing');
   const rows = list => list.map(r => `<div class="row"><span class="y en">${r.y}</span><div><b data-i18n>${r.name}</b>${r.by ? `<small data-i18n>${r.by}</small>` : ''}</div></div>`).join('');
-  $('awardList').innerHTML = awardRows(awards);
+  $('awardList').innerHTML = awardRows([...awards].reverse());
   // 자격증: 사진(img)이 있으면 이름을 눌러 크게 보기
   $('certList').innerHTML = certs.map((c, i) => `<div class="row"><span class="y en">${c.y}</span><div>${c.img
     ? `<button class="certlink" data-cert="${i}"><b data-i18n>${c.name}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button>`
@@ -1041,7 +1063,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
     $('mTitle').textContent = t(v.title);
     $('mMeta').textContent = v.group.map(t).join(' · ');
     $('mDesc').innerHTML = `<dl class="vdl"><dt>${t('날짜')}</dt><dd class="en">${v.date || '—'}</dd><dt>${t('길이')}</dt><dd class="en">${v.dur}</dd>${v.views ? `<dt>${t('조회수')}</dt><dd>${fmtViews(v.views).replace(/^조회수 /, '')}</dd>` : ''}</dl>`
-      + `<p class="vdesc">${v.desc ? esc(t(v.desc)) : `<span class="ph2">${t('[작업 설명을 적어주세요]')}</span>`}</p>`;
+      + `<p class="vdesc">${v.desc ? esc(t(v.desc)) : `<span class="ph2">${t('[작업 설명을 적어주세요]')}</span>`}</p>`
+      + (v.tools ? `<p class="vtools en"><b>AI Tools</b>${esc(v.tools)}</p>` : '');   // 사용한 AI 도구
     $('mLink').hidden = true;
     return true;
   };
