@@ -613,6 +613,14 @@ h2.about-h{display:inline-block;vertical-align:baseline}
 .title:hover~.who .who-role,.title:focus-visible~.who .who-role,.title.flip~.who .who-role{font-size:1em;color:var(--ink);letter-spacing:.1em}
 .title:hover~.who .who-pf,.title:focus-visible~.who .who-pf,.title.flip~.who .who-pf{max-width:calc(var(--pw,9em) + .5em);padding-left:.4em;opacity:1;transform:none;filter:none;
   transition:max-width 1s cubic-bezier(.45,0,.2,1) .85s,padding-left 1s cubic-bezier(.45,0,.2,1) .85s,opacity .8s ease .95s,transform 1s cubic-bezier(.22,1,.36,1) .9s,filter .8s ease .95s}
+
+/* 제목에 마우스를 올리고 잠깐(0.6초) 뒤에 아래 줄이 바뀌어요. 마우스를 떼면 바로 돌아와요 */
+.title:hover~.who,.title:focus-visible~.who,.title.flip~.who{transition-delay:.65s}
+.title:hover~.who .who-name,.title:focus-visible~.who .who-name,.title.flip~.who .who-name{transition-delay:.65s,.65s,.65s}
+.title:hover~.who .who-sep,.title:focus-visible~.who .who-sep,.title.flip~.who .who-sep{transition-delay:.65s,.65s}
+.title:hover~.who .who-role,.title:focus-visible~.who .who-role,.title.flip~.who .who-role{transition-delay:.65s,.65s,.65s}
+.title:hover~.who .who-pf,.title:focus-visible~.who .who-pf,.title.flip~.who .who-pf{transition-delay:1.45s,1.45s,1.55s,1.5s,1.55s}
+.who,.who-name,.who-sep,.who-role{transition-delay:0s}
 @media (prefers-reduced-motion:reduce){.who,.who-name,.who-sep,.who-role,.who-pf{transition:none!important}}
 /* PC: 첫 줄 = ABOUT ME + 김서연 KIM SEO YEON / 아래 = 개인정보 | 소개글·사용 툴 */
 @media (min-width:821px){
